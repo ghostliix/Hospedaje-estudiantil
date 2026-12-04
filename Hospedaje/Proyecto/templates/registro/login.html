@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='registro/styles.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="curved-shape"></div>
+        <form class="login-form" action="/login" method="POST">
+            <h2>Iniciar Sesión</h2>
+
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message {{ 'success-message' if 'Tu contraseña ha sido restablecida con éxito' in messages[0] else 'error-message' }}">
+                    {% for message in messages %}
+                        {{ message }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% endwith %}
+
+            <div class="form-group">
+                <i class="fas fa-user icon"></i>
+                <input type="text" name="usuario" placeholder="Usuario" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-envelope icon"></i>
+                <input type="email" name="email" placeholder="Correo Electrónico" required>
+            </div>
+            <div class="form-group password-group">
+                <i class="fas fa-lock icon"></i>
+                <input type="password" name="contraseña" placeholder="Contraseña" id="password" required>
+                <i class="toggle-password" id="togglePassword"></i>
+            </div>
+
+            <button type="submit" class="btn">Iniciar Sesión</button>
+
+            <p class="forgot-password"><a href="/recuperar_contraseña">¿Olvidaste tu contraseña?</a></p>
+
+            <div class="signup-link">
+                <p>¿No tienes cuenta? <a href="/registro" class="signup-text">¡Crea una ahora aquí!</a></p>
+            </div>
+        </form>
+        <div class="info-content Login">
+                 <center><h2>Bienvenido</h2></center>
+                 <p>??? es una plataforma web enfocada a la búsqueda de alojamiento estudiantil.</p>
+            </div>
+    </div>
+</body>
+</html>

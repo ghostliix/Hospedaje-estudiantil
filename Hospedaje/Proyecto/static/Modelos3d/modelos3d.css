@@ -1,0 +1,744 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap');
+
+/* ==========================================================
+   CONCEPTO: "vitrina"
+   Las piezas (eventos, modelos 3D, calificaciones) se muestran
+   bajo vidrio líquido sobre un escenario neutro de grises fríos.
+   Una sola familia tipográfica (Outfit) en pesos muy ligeros,
+   un solo pigmento (verde pino) y el borde especular del vidrio
+   como elemento memorable: luz arriba-izquierda, sombra
+   abajo-derecha, igual que un cristal biselado.
+   ========================================================== */
+
+:root {
+  /* Escenario */
+  --escena: #e4e7ea;
+  --humo: #c9cfd5;
+
+  /* Texto y acento */
+  --tinta: #17191c;
+  --tinta-suave: #5d646b;
+  --pino: #3a5a52;
+  --pino-claro: #8fb0a4;
+
+  /* Vidrio */
+  --vidrio-1: rgba(255, 255, 255, 0.28);   /* paneles grandes */
+  --vidrio-2: rgba(255, 255, 255, 0.45);   /* tarjetas */
+  --vidrio-3: rgba(255, 255, 255, 0.62);   /* elementos pequeños */
+  --vidrio-oscuro: rgba(23, 25, 28, 0.82); /* botones y activos */
+
+  --bisel:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 24px rgba(255, 255, 255, 0.28);
+  --sombra-vidrio: 0 18px 40px -18px rgba(23, 25, 28, 0.35);
+  --desenfoque: blur(22px) saturate(180%);
+
+  --radio-panel: 32px;
+  --radio-card: 24px;
+  --radio-pildora: 999px;
+
+  --fuente: 'Outfit', system-ui, sans-serif;
+
+  /* Variables del fondo animado (se conservan, en tonos neutros) */
+  --color-bg1: rgb(228, 231, 234);
+  --color-bg2: rgb(240, 242, 244);
+  --color1: 143, 176, 164;   /* pino claro */
+  --color2: 185, 196, 207;   /* gris azulado */
+  --color3: 255, 255, 255;   /* luz */
+  --color4: 160, 168, 176;   /* humo oscuro */
+  --color5: 208, 220, 214;   /* niebla verde */
+  --color-interactive: 143, 176, 164;
+  --circle-size: 80%;
+  --blending: normal;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--escena);
+  color: var(--tinta);
+  overflow-x: hidden;
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--pino);
+  outline-offset: 3px;
+}
+.navbar {
+  position: sticky;
+  top: 16px;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  width: calc(100% - 32px);
+  margin: 16px auto 0;
+  padding: 10px 28px;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-2);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+}
+
+.brand-logo {
+  text-decoration: none;
+  color: var(--tinta);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--fuente);
+  line-height: 1;
+  padding: 2px 0;
+}
+
+.logo-top,
+.logo-bottom {
+  font-size: 19px;
+  font-weight: 300;
+  letter-spacing: 4px;
+}
+
+.logo-bottom {
+  font-weight: 600;
+}
+
+/* La línea del logo es el hilo de luz del vidrio */
+.logo-line {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--pino), rgba(58, 90, 82, 0));
+  margin-top: 5px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--tinta);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 16px;
+  border-radius: var(--radio-pildora);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.nav-item:hover {
+  background: var(--vidrio-3);
+  box-shadow: var(--bisel);
+}
+
+.icon-circle-plain {
+  font-size: 20px;
+  color: var(--tinta);
+}
+
+.user-icon-circle {
+  width: 28px;
+  height: 28px;
+  background: var(--vidrio-3);
+  color: var(--tinta);
+  border-radius: 50%;
+  box-shadow: var(--bisel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+/* ==========================================================
+   HEADER: cápsula de vidrio
+   ========================================================== */
+.header {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 750px;
+  width: 90%;
+  padding: 10px 26px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-2);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  border: none;
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+  z-index: 999;
+  transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s;
+}
+
+.header.oculto {
+  transform: translate(-50%, -100px);
+  opacity: 0;
+}
+
+/* Al hacer scroll el vidrio se vuelve más denso para mantener legibilidad */
+.header.scrolled {
+  background: var(--vidrio-3);
+}
+
+.logo span {
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--tinta);
+}
+
+.nav a {
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 400;
+  padding: 8px 16px;
+  border-radius: var(--radio-pildora);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.nav a:hover {
+  background: var(--vidrio-3);
+  box-shadow: var(--bisel);
+}
+
+/* ==========================================================
+   BURBUJAS: pequeñas cuentas de vidrio
+   ========================================================== */
+.bubbles span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, rgba(255, 255, 255, 0.25) 65%);
+  box-shadow: inset -1px -1px 2px rgba(23, 25, 28, 0.18), 0 3px 8px rgba(23, 25, 28, 0.1);
+  opacity: 0.9;
+}
+
+/* ==========================================================
+   SECCIONES: losas de vidrio
+   ========================================================== */
+section {
+  position: relative;
+  padding: 5rem 5%;
+  max-width: 1200px;
+  margin: 60px auto;
+  background: var(--vidrio-1);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  border-radius: var(--radio-panel);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+}
+
+.section-title {
+  font-family: var(--fuente);
+  font-weight: 200;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -2px;
+  text-align: left;
+  color: var(--tinta);
+  margin: 0 0 3rem;
+}
+
+.hero {
+  font-family: var(--fuente);
+  font-weight: 200;
+  letter-spacing: -1px;
+  color: var(--tinta);
+}
+
+/* ==========================================================
+   TARJETAS
+   ========================================================== */
+.evento-card,
+.card {
+  position: relative;
+  background: var(--vidrio-2);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-radius: var(--radio-card);
+  box-shadow: var(--bisel), 0 12px 28px -16px rgba(23, 25, 28, 0.3);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, background 0.35s;
+}
+
+.card {
+  padding: 24px;
+  margin: 20px 0;
+}
+
+/* Reflejo especular: luz que cae desde la esquina superior izquierda */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.card::after {
+  content: none;
+}
+
+.evento-card:hover,
+.card:hover {
+  transform: translateY(-5px);
+  background: var(--vidrio-3);
+  box-shadow: var(--bisel), 0 22px 40px -18px rgba(23, 25, 28, 0.4);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* ==========================================================
+   BOTÓN: vidrio ahumado
+   ========================================================== */
+.btn-primary {
+  display: inline-block;
+  background: var(--vidrio-oscuro);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: var(--fuente);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  border: none;
+  border-radius: var(--radio-pildora);
+  padding: 13px 28px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.3),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 22px -10px rgba(23, 25, 28, 0.6);
+  transition: transform 0.25s, background 0.25s;
+}
+
+.btn-primary:hover {
+  background: var(--pino);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================
+   GALERÍA
+   ========================================================== */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  padding: 20px 0;
+}
+
+.foto-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio-card);
+  background: var(--vidrio-2);
+  box-shadow: var(--bisel), 0 12px 28px -16px rgba(23, 25, 28, 0.3);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+}
+
+.foto-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--bisel), 0 22px 40px -18px rgba(23, 25, 28, 0.4);
+}
+
+.foto-item model-viewer {
+  display: block;
+  width: 100%;
+}
+
+/* Al pasar el mouse, la pieza se cubre con una capa de vidrio esmerilado */
+.foto-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--tinta);
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.foto-item:hover .foto-overlay {
+  opacity: 1;
+}
+
+/* ==========================================================
+   FILTROS
+   ========================================================== */
+.galeria-filtros {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.galeria-filtros button {
+  padding: 10px 20px;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 14px;
+  font-weight: 400;
+  border: none;
+  box-shadow: var(--bisel);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.galeria-filtros button:hover {
+  background: var(--vidrio-3);
+  transform: translateY(-2px);
+}
+
+.galeria-filtros button.activo {
+  background: var(--vidrio-oscuro);
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.3),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================
+   ESTADO: círculo hueco = pendiente
+   ========================================================== */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-3);
+  color: var(--tinta);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--bisel);
+}
+
+.status.pendiente::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+}
+
+/* ==========================================================
+   CALIFICACIONES: la nota como tipografía
+   ========================================================== */
+.calificacion-card {
+  background: rgba(58, 90, 82, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 18px 20px;
+  border-radius: var(--radio-card);
+  margin-top: 12px;
+  box-shadow: var(--bisel);
+  transition: background 0.3s;
+}
+
+.calificacion-card:hover {
+  background: rgba(58, 90, 82, 0.2);
+}
+
+.calif {
+  display: inline-block;
+  font-size: 2.6rem;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  color: var(--pino);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.comentario {
+  font-size: 14px;
+  color: var(--tinta-suave);
+  margin-top: 10px;
+  line-height: 1.55;
+}
+
+/* ==========================================================
+   MODAL: todo el fondo se congela en vidrio esmerilado
+   ========================================================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(228, 231, 234, 0.35);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-contenido {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  padding: 32px;
+  border-radius: var(--radio-panel);
+  background: var(--vidrio-3);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  box-shadow: var(--bisel), 0 40px 80px -30px rgba(23, 25, 28, 0.5);
+  text-align: center;
+  color: var(--tinta);
+  animation: scaleIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--tinta);
+  background: var(--vidrio-3);
+  border-radius: 50%;
+  box-shadow: var(--bisel);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.cerrar:hover {
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================
+   ESCENARIO ANIMADO: luces suaves detrás del vidrio.
+   Sin esto el vidrio no tendría nada que refractar.
+   ========================================================== */
+.gradient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* CORRECCIÓN: la regla original ponía el header en position: relative
+   y anulaba su position: fixed. Ahora solo #app y section. */
+#app,
+section {
+  position: relative;
+  z-index: 2;
+}
+
+.header {
+  z-index: 999;
+}
+
+.gradients-container {
+  filter: url(#goo) blur(40px);
+  width: 100%;
+  height: 100%;
+}
+
+.g1, .g2, .g3, .g4, .g5 {
+  position: absolute;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  mix-blend-mode: var(--blending);
+}
+
+@keyframes moveInCircle {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes moveVertical {
+  0% { transform: translateY(-50%); }
+  50% { transform: translateY(50%); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes moveHorizontal {
+  0% { transform: translateX(-50%) translateY(-10%); }
+  50% { transform: translateX(50%) translateY(10%); }
+  100% { transform: translateX(-50%) translateY(-10%); }
+}
+
+.g1 {
+  background: radial-gradient(circle at center, rgba(var(--color1), 0.8) 0, rgba(var(--color1), 0) 50%);
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  animation: moveVertical 30s ease infinite;
+}
+
+.g2 {
+  background: radial-gradient(circle at center, rgba(var(--color2), 0.8) 0, rgba(var(--color2), 0) 50%);
+  top: 50%;
+  left: 50%;
+  transform-origin: calc(50% - 400px);
+  animation: moveInCircle 20s reverse infinite;
+}
+
+.g3 {
+  background: radial-gradient(circle at center, rgba(var(--color3), 0.8) 0, rgba(var(--color3), 0) 50%);
+  top: calc(50% + 200px);
+  left: calc(50% - 500px);
+  transform-origin: calc(50% + 400px);
+  animation: moveInCircle 40s linear infinite;
+}
+
+.g4 {
+  background: radial-gradient(circle at center, rgba(var(--color4), 0.7) 0, rgba(var(--color4), 0) 50%);
+  top: 50%;
+  left: 50%;
+  transform-origin: calc(50% - 200px);
+  animation: moveHorizontal 40s ease infinite;
+}
+
+.g5 {
+  background: radial-gradient(circle at center, rgba(var(--color5), 0.8) 0, rgba(var(--color5), 0) 50%);
+  width: calc(var(--circle-size) * 2);
+  height: calc(var(--circle-size) * 2);
+  top: calc(50% - var(--circle-size));
+  left: calc(50% - var(--circle-size));
+  transform-origin: calc(50% - 800px) calc(50% + 200px);
+  animation: moveInCircle 20s ease infinite;
+}
+
+.interactive {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle at center, rgba(var(--color-interactive), 0.8) 0, rgba(var(--color-interactive), 0) 50%);
+  mix-blend-mode: var(--blending);
+  opacity: 0.6;
+}
+
+/* ==========================================================
+   OPCIONAL: refracción real (solo Chromium).
+   Requiere agregar el filtro SVG #liquid-glass al HTML y la
+   clase .refracta al elemento. Es opt-in porque en otros
+   navegadores un filtro inexistente anularía el desenfoque.
+   ========================================================== */
+.refracta {
+  backdrop-filter: url(#liquid-glass) blur(6px) saturate(170%);
+}
+
+/* ==========================================================
+   FALLBACK sin backdrop-filter: vidrio más opaco
+   ========================================================== */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header,
+  section,
+  .evento-card,
+  .card,
+  .modal-contenido {
+    background: rgba(246, 247, 248, 0.92);
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+@media (max-width: 640px) {
+  .header {
+    gap: 12px;
+    padding: 8px 16px;
+  }
+
+  .logo span {
+    font-size: 19px;
+    letter-spacing: 2px;
+  }
+
+  .nav a {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  section {
+    padding: 3rem 6%;
+    margin: 40px auto;
+    border-radius: 26px;
+  }
+
+  .modal-contenido {
+    padding: 24px;
+  }
+}
+
+/* ==========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

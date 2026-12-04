@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap');
+
+
+:root {
+  --escena: #e4e7ea;
+  --humo: #c9cfd5;
+
+  --tinta: #17191c;
+  --tinta-suave: #5d646b;
+  --pino: #3a5a52;
+  --pino-claro: #8fb0a4;
+
+  --vidrio-1: rgba(255, 255, 255, 0.28);
+  --vidrio-2: rgba(255, 255, 255, 0.45);
+  --vidrio-3: rgba(255, 255, 255, 0.62);
+  --vidrio-oscuro: rgba(23, 25, 28, 0.82);
+
+  --bisel:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 24px rgba(255, 255, 255, 0.28);
+  --sombra-vidrio: 0 18px 40px -18px rgba(23, 25, 28, 0.35);
+  --desenfoque: blur(22px) saturate(180%);
+
+  --radio-panel: 32px;
+  --radio-card: 20px;
+  --radio-pildora: 999px;
+
+  --fuente: 'Outfit', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--escena);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 25%, rgba(143, 176, 164, 0.75), transparent 70%),
+    radial-gradient(35% 40% at 80% 20%, rgba(185, 196, 207, 0.9), transparent 70%),
+    radial-gradient(45% 40% at 70% 80%, rgba(208, 220, 214, 0.9), transparent 70%),
+    radial-gradient(30% 30% at 25% 85%, rgba(255, 255, 255, 0.9), transparent 70%);
+  filter: blur(30px);
+  animation: deriva 40s ease-in-out infinite alternate;
+}
+
+@keyframes deriva {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-4%, 3%) scale(1.08); }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--pino);
+  outline-offset: 3px;
+}
+
+.header {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: calc(100% - 32px);
+  max-width: 750px;
+  padding: 12px 30px;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-2);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+  transition: transform 0.35s, opacity 0.35s;
+}
+
+.header.oculto {
+  transform: translate(-50%, -100px);
+  opacity: 0;
+}
+
+.nav a {
+  position: relative;
+  padding: 8px 16px;
+  border-radius: var(--radio-pildora);
+  color: var(--tinta);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.nav a:hover {
+  background: var(--vidrio-3);
+  box-shadow: var(--bisel);
+}
+
+.profile-container {
+  max-width: 650px;
+  margin: 120px auto 40px;
+  padding: 36px 32px;
+  text-align: center;
+  background: var(--vidrio-1);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  border-radius: var(--radio-panel);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+  animation: entrada 0.6s ease both;
+}
+
+.profile-container h2 {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 200;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.profile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--vidrio-3);
+  box-shadow: var(--bisel), 0 12px 28px -14px rgba(23, 25, 28, 0.4);
+  font-size: 44px;
+  color: var(--pino);
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0;
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--tinta-suave);
+}
+
+.profile-item i {
+  margin-right: 10px;
+  color: var(--pino);
+}
+
+.profile-item span {
+  margin-left: 6px;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.btn-back {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 26px;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-oscuro);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.3),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 22px -10px rgba(23, 25, 28, 0.6);
+  transition: background 0.25s, transform 0.2s;
+}
+
+.btn-back:hover {
+  background: var(--pino);
+}
+
+.btn-back:active {
+  transform: scale(0.97);
+}
+
+.barra {
+  width: 100%;
+  height: 14px;
+  margin: 14px 0;
+  padding: 2px;
+  overflow: hidden;
+  border-radius: var(--radio-pildora);
+  background: rgba(23, 25, 28, 0.1);
+  box-shadow: inset 0 1px 3px rgba(23, 25, 28, 0.25);
+}
+
+.progreso {
+  height: 100%;
+  border-radius: var(--radio-pildora);
+  background: linear-gradient(90deg, var(--pino), var(--pino-claro));
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+  transition: width 1s ease;
+}
+
+.logros-lista {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logro-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 12px 18px;
+  text-align: left;
+  border-radius: var(--radio-card);
+  background: var(--vidrio-2);
+  box-shadow: var(--bisel);
+  transition: background 0.25s;
+}
+
+.logro-item:hover {
+  background: var(--vidrio-3);
+}
+
+.nivel {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-oscuro);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.3),
+    0 8px 18px -10px rgba(23, 25, 28, 0.6);
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header,
+  .profile-container {
+    background: rgba(246, 247, 248, 0.92);
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .nav a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .profile-container {
+    margin: 100px 14px 40px;
+    padding: 26px 20px;
+    border-radius: 26px;
+  }
+
+  .profile-item {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

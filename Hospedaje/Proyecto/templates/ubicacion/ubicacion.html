@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ubicacion </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='ubicacion/ubicacion.css') }}">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-search@3.0.6/dist/leaflet-search.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-measure/dist/leaflet-measure.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <header class="navbar">
+        <a href="{{ url_for('index') }}" class="brand-logo">
+            <span class="logo-top">SET</span>
+            <span class="logo-bottom">LINE</span>
+            <div class="logo-line"></div>
+        </a>
+
+        <nav class="nav-actions">
+            <a href="{{ url_for('index') }}" class="nav-item">
+                <span>Inicio</span>
+                <i class="fa-solid fa-house icon-circle-plain"></i>
+            </a>    
+            <a href="{{ url_for('mostrar_ubicacion') }}" class="nav-item">
+                <span>Ubicacion</span>
+                <i class="fa-solid fa-location-dot icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('mostrar_modelos3d') }}" class="nav-item">
+                <span>Habitaciones</span>
+                <i class="fa-solid fa-cube icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('perfil') }}" class="nav-item">
+                <span>Perfil</span>
+                <i class="fa-solid fa-user icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('mostrar_cuarto') }}" class="nav-item">
+    <span>Mi cuarto</span>
+    <i class="fa-solid fa-couch icon-circle-plain"></i>
+            </a>
+<div id="mapa" style="height:800px;"></div>
+ <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+ <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+ <script src="https://unpkg.com/leaflet-measure/dist/leaflet-measure.js"></script>
+ <script src="{{ url_for('static', filename='ubicacion.js') }}"></script>
+ 
+
+</body>
+</html>
+

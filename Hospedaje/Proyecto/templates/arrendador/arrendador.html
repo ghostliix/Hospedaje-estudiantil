@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del arrendador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='arrendador/arrendador.css') }}">
+</head>
+<body>
+<header>
+    <h1>¡Hola, {{ usuario.usuario }}!</h1>
+    <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% for message in messages %}
+    <p class="error-message">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<section class="crear">
+    <h2>Publicar propiedad</h2>
+    <form action="{{ url_for('publicar_propiedad') }}" method="POST">
+        <input type="text" name="titulo" placeholder="Título (ej. Cuarto cerca de la Politécnica)" required>
+
+        <select name="tipo" required>
+            <option value="Cuarto">Cuarto</option>
+            <option value="Cuarto compartido">Cuarto compartido</option>
+            <option value="Departamento">Departamento</option>
+        </select>
+
+        <input type="number" name="precio" placeholder="Precio mensual" min="0" step="1" required>
+        <input type="text" name="zona" placeholder="Zona o colonia" required>
+        <textarea name="descripcion" placeholder="Descripción: servicios, reglas, qué incluye..." required></textarea>
+        <input type="text" name="imagen" placeholder="Nombre de la imagen (ej. depa4.jpg)">
+
+        <button type="submit">Publicar</button>
+    </form>
+</section>
+
+<section class="propiedades">
+    <h2>Mis propiedades</h2>
+
+    {% for p in propiedades %}
+        <div class="card">
+            {% if p.imagen %}
+                <img src="{{ url_for('static', filename='Imagenes/' ~ p.imagen) }}" alt="{{ p.titulo }}">
+            {% endif %}
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.tipo }} · {{ p.zona }}</p>
+            <p><strong>${{ "{:,.0f}".format(p.precio) }} / mes</strong></p>
+            <p>{{ p.descripcion }}</p>
+
+            <form action="{{ url_for('eliminar_propiedad', id=p._id|string) }}" method="POST"
+                  onsubmit="return confirm('¿Eliminar esta propiedad?');">
+                <button type="submit">Eliminar</button>
+            </form>
+        </div>
+    {% else %}
+        <p>Aún no has publicado ninguna propiedad.</p>
+    {% endfor %}
+</section>
+</body>
+</html>

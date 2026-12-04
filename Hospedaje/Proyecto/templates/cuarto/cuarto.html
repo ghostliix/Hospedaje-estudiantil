@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi cuarto ideal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cuarto.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+  <header class="navbar">
+        <a href="{{ url_for('index') }}" class="brand-logo">
+            <span class="logo-top">SET</span>
+            <span class="logo-bottom">LINE</span>
+            <div class="logo-line"></div>
+        </a>
+
+        <nav class="nav-actions">
+            <a href="{{ url_for('index') }}" class="nav-item">
+                <span>Inicio</span>
+                <i class="fa-solid fa-house icon-circle-plain"></i>
+            </a>    
+            <a href="{{ url_for('mostrar_ubicacion') }}" class="nav-item">
+                <span>Ubicacion</span>
+                <i class="fa-solid fa-location-dot icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('mostrar_modelos3d') }}" class="nav-item">
+                <span>Habitaciones</span>
+                <i class="fa-solid fa-cube icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('perfil') }}" class="nav-item">
+                <span>Perfil</span>
+                <i class="fa-solid fa-user icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('mostrar_cuarto') }}" class="nav-item">
+    <span>Mi cuarto</span>
+    <i class="fa-solid fa-couch icon-circle-plain"></i>
+            </a>
+            <a href="/registro" class="nav-item">
+                <span>Crear/Iniciar Sesion</span>
+                <div class="user-icon-circle">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </a>
+        </nav>
+    </header>
+  <div id="panel">
+    <strong>Agregar mueble</strong>
+    <button data-modelo="silla1">Silla 1</button>
+    <button data-modelo="mesa1">Mesa 1</button>
+    <button data-modelo="mesa2">Mesa 2</button>
+    <button data-modelo="mesa5">Mesa 5</button>
+    <button data-modelo="cama1">Cama 1</button>
+    <button data-modelo="cama3">Cama 3</button>
+    <button data-modelo="cama4">Cama 4</button>
+    <button data-modelo="cama5">Cama 5</button>
+    <button data-modelo="compu1">Computadora 1</button>
+    <button data-modelo="compu2">Computadora 2</button>
+    <button data-modelo="ropero1">Ropero 1</button>
+    <button data-modelo="ropero2">Ropero 2</button>
+    <button data-modelo="sillon1">Sillón 1</button>
+    <hr>
+    <button id="btnRotar">Rotar (R)</button>
+    <button id="btnBorrar">Eliminar (Supr)</button>
+    <button id="btnGuardar">Guardar cuarto</button>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // Escena básica
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xe4e7ea);
+
+    const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+    camera.position.set(6, 6, 8);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.maxPolarAngle = Math.PI / 2.05; // que no baje del piso
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    const sol = new THREE.DirectionalLight(0xffffff, 1.2);
+    sol.position.set(5, 10, 5);
+    scene.add(sol);
+
+    // Piso (el cuarto mide 10 x 10)
+    const TAM = 10;
+    const piso = new THREE.Mesh(
+      new THREE.PlaneGeometry(TAM, TAM),
+      new THREE.MeshStandardMaterial({ color: 0xc9cfd5 })
+    );
+    piso.rotation.x = -Math.PI / 2;
+    scene.add(piso);
+    scene.add(new THREE.GridHelper(TAM, TAM, 0x888888, 0xbbbbbb));
+
+    // Muebles
+    // Muebles
+const muebles = [];
+let seleccionado = null;
+const loader = new GLTFLoader();
+
+document.querySelectorAll('[data-modelo]').forEach(btn => {
+  btn.addEventListener('click', () => agregarMueble(btn.dataset.modelo));
+});
+
+function agregarMueble(nombre, guardado = null) {
+  loader.load(
+    `/static/3d/${nombre}.glb`,
+    gltf => {
+      const modelo = gltf.scene;
+      modelo.userData.esMueble = true;
+      modelo.userData.nombre = nombre;
+      if (guardado) {
+        modelo.position.set(guardado.x, guardado.y, guardado.z);
+        modelo.rotation.y = guardado.rot;
+      } else {
+        modelo.position.set(0, 0, 0);
+      }
+      scene.add(modelo);
+      muebles.push(modelo);
+      if (!guardado) seleccionar(modelo);
+    },
+    undefined,
+    err => console.error('No se pudo cargar', nombre, err)
+  );
+}
+
+    // Resaltar el seleccionado
+    function seleccionar(obj) {
+      if (seleccionado) seleccionado.traverse(m => m.isMesh && m.material.emissive?.set(0x000000));
+      seleccionado = obj;
+      if (obj) obj.traverse(m => m.isMesh && m.material.emissive?.set(0x222244));
+    }
+
+    // Arrastrar
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    const planoPiso = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const punto = new THREE.Vector3();
+    const offset = new THREE.Vector3();
+    let arrastrando = false;
+
+    function actualizarMouse(e) {
+      const r = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+    }
+
+    renderer.domElement.addEventListener('pointerdown', e => {
+      actualizarMouse(e);
+      const hits = raycaster.intersectObjects(muebles, true);
+      if (hits.length) {
+        // subir hasta el objeto raíz del mueble
+        let obj = hits[0].object;
+        while (obj && !obj.userData.esMueble) obj = obj.parent;
+        seleccionar(obj);
+        raycaster.ray.intersectPlane(planoPiso, punto);
+        offset.copy(punto).sub(obj.position); // para que no "salte" al centro
+        arrastrando = true;
+        controls.enabled = false;
+      } else {
+        seleccionar(null);
+      }
+    });
+
+    renderer.domElement.addEventListener('pointermove', e => {
+      if (!arrastrando || !seleccionado) return;
+      actualizarMouse(e);
+      if (raycaster.ray.intersectPlane(planoPiso, punto)) {
+        const lim = TAM / 2;
+        seleccionado.position.x = THREE.MathUtils.clamp(punto.x - offset.x, -lim, lim);
+        seleccionado.position.z = THREE.MathUtils.clamp(punto.z - offset.z, -lim, lim);
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      arrastrando = false;
+      controls.enabled = true;
+    });
+
+    // Rotar y borrar
+    function rotar() { if (seleccionado) seleccionado.rotation.y += Math.PI / 4; }
+    function borrar() {
+      if (!seleccionado) return;
+      scene.remove(seleccionado);
+      muebles.splice(muebles.indexOf(seleccionado), 1);
+      seleccionado = null;
+    }
+    document.getElementById('btnRotar').onclick = rotar;
+    document.getElementById('btnBorrar').onclick = borrar;
+    window.addEventListener('keydown', e => {
+      if (e.key.toLowerCase() === 'r') rotar();
+      if (e.key === 'Delete') borrar();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+    // Guardar
+async function guardar() {
+  const btn = document.getElementById('btnGuardar');
+  const datos = muebles.map(m => ({
+    modelo: m.userData.nombre,
+    x: m.position.x,
+    y: m.position.y,
+    z: m.position.z,
+    rot: m.rotation.y
+  }));
+  try {
+    const r = await fetch('/guardar_cuarto', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ muebles: datos })
+    });
+    btn.textContent = r.ok ? 'Guardado ✓' : 'Error al guardar';
+  } catch {
+    btn.textContent = 'Error al guardar';
+  }
+  setTimeout(() => (btn.textContent = 'Guardar cuarto'), 1500);
+}
+document.getElementById('btnGuardar').onclick = guardar;
+
+// Cargar el cuarto guardado al entrar
+fetch('/cargar_cuarto')
+  .then(r => r.json())
+  .then(d => d.muebles.forEach(m => agregarMueble(m.modelo, m)))
+  .catch(err => console.error('No se pudo cargar el cuarto', err));
+
+    renderer.setAnimationLoop(() => {
+      controls.update();
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>

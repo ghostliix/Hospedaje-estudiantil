@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='ideas/ideas.css') }}">
+</head>
+<body>
+    <div class="gradient-bg">
+  <div class="gradients-container">
+    <div class="g1"></div>
+    <div class="g2"></div>
+    <div class="g3"></div>
+    <div class="g4"></div>
+    <div class="g5"></div>
+    <div class="interactive"></div>
+  </div>
+</div>
+    <header class="header">
+        <div class="logo"><span>SIMUCHEF</span></div>
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">Inicio</a>
+            <a href="{{ url_for('perfil') }}">Perfil</a>
+            <a href="{{ url_for('mostrar_ubicacion') }}">Mapas</a>
+             <a href="{{ url_for('mostrar_practicas') }}">Prácticas</a>
+            <a href="{{ url_for('mostrar_ideas') }}">Ideas</a>
+            <a href="{{ url_for('mostrar_contacto') }}">Contacto</a>
+            <a href="{{ url_for('logout') }}">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="hero-section">
+                <h1>Recetas</h1>
+                <p>Descubre las deliciosas y exquisitas recetas que Simuchef tiene para ti.</p>
+                
+            <form action="#" class="search-box">
+            <input type="text" placeholder="Buscar recetas...">
+            <button type="submit">Buscar</button>
+        </form>
+        </div>
+    </section>
+
+    <input type="radio" name="Photos" id="check1" checked>
+    <input type="radio" name="Photos" id="check2" >
+    <input type="radio" name="Photos" id="check3" >
+    <input type="radio" name="Photos" id="check4" >
+    <input type="radio" name="Photos" id="check5" >
+
+    <div class="recipes">
+        <div class="top-content">
+        <h3>Recetas</h3>
+        <label for="check1">Todas las recetas</label>
+        <label for="check2">Carnes</label>
+        <label for="check3">Pastas</label>
+        <label for="check4">Postres</label>
+        <label for="check5">Ensaladas</label>
+        </div>
+
+        <div class="photo-gallery">
+            <div class="pic carnes">
+                <img src="{{ url_for('static', filename='Imagenes/carne asada.jpeg') }}" alt="">
+                <h3>Carne asada</h3>
+                <p>Descripción breve de la receta 1.</p>
+                <a href="{{ url_for('receta', nombre='carne_asada') }}">Ver receta</a>
+            </div>
+            <div class="pic carnes">
+                <img src="{{ url_for('static', filename='Imagenes/pastel de carne.webp') }}" alt="">
+                <h3>Pastel de carne</h3>
+                <p>Descripción breve de la receta 1.</p>
+                <a href="{{ url_for('receta', nombre='pastel_de_carne') }}">Ver receta</a>
+            </div>
+            <div class="pic pastas">
+                <img src="{{ url_for('static', filename='Imagenes/pasta1.jpeg') }}" alt="">
+                <h3>Pasta con brócoli y beicon</h3>
+                <p>Descripción breve de la receta 1.</p>
+                <a href="{{ url_for('receta', nombre='pasta_con_brocoli') }}">Ver receta</a>
+            </div>
+            <div class="pic postres">
+                <img src="{{ url_for('static', filename='Imagenes/postre1.jpg') }}" alt="">
+                <h3>Postre Helado de cookies and crean</h3>
+                <p>Descripción breve de la receta 1.</p>
+                <a href="{{ url_for('receta', nombre='postre_helado') }}">Ver receta</a>
+            </div>
+            <div class="pic pastas">
+                <img src="{{ url_for('static', filename='Imagenes/pasta2.jpg') }}" alt="">
+                <h3>Pasta con salsa cremo0sa de tomate</h3>
+                <p>Descripción breve de la receta 1.</p>
+                <a href="{{ url_for('receta', nombre='pasta_tomate') }}">Ver receta</a>
+            </div>
+            <div class="pic ensaladas">
+                <img src="{{ url_for('static', filename='Imagenes/ensalada1.webp') }}" alt="">
+                <h3>Ensalada de pollo con aderezo de limon</h3>
+                <p>Descripción breve de la receta 1.</p>
+                <a href="{{ url_for('receta', nombre='ensalada_pollo') }}">Ver receta</a>
+        </div>
+        <script src="{{ url_for('static', filename='index.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>SimuChef - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='practicas/practicas.css') }}">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+
+<body>
+    <div class="gradient-bg">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
+          result="goo"/>
+        <feBlend in="SourceGraphic" in2="goo"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="gradients-container">
+    <div class="g1"></div>
+    <div class="g2"></div>
+    <div class="g3"></div>
+    <div class="g4"></div>
+    <div class="g5"></div>
+    <div class="interactive"></div>
+  </div>
+</div>
+    <div class="container">
+        <div class="bubbles">
+            <span style="--i:11;"></span>
+            <span style="--i:12;"></span>
+            <span style="--i:24;"></span>
+            <span style="--i:10;"></span>
+            <span style="--i:14;"></span>
+            <span style="--i:23;"></span>
+            <span style="--i:18;"></span>
+            <span style="--i:16;"></span>
+            <span style="--i:19;"></span>
+            <span style="--i:20;"></span>
+            <span style="--i:22;"></span>
+            <span style="--i:25;"></span>
+            <span style="--i:18;"></span>
+            <span style="--i:21;"></span>
+            <span style="--i:15;"></span>
+            <span style="--i:13;"></span>
+            <span style="--i:26;"></span>
+            <span style="--i:17;"></span>
+            <span style="--i:13;"></span>
+            <span style="--i:28;"></span>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="logo"><span>SimuChef</span></div>
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">Inicio</a>
+            <a href="{{ url_for('perfil') }}">Perfil</a>
+            <a href="{{ url_for('mostrar_ubicacion') }}">Mapas</a>
+            <a href="{{ url_for('mostrar_practicas') }}">Prácticas</a>
+            <a href="{{ url_for('mostrar_ideas') }}">Ideas</a>
+            <a href="{{ url_for('mostrar_contacto') }}">Contacto</a>
+            <a href="{{ url_for('logout') }}">Cerrar Sesión</a>
+        </nav>
+    </header>
+
+    <div id="app">
+
+    <section class="hero">
+        {% for p in practicas %}
+        <div class="card">
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.descripcion }}</p>
+            {% set calif = calificaciones.get(p._id|string) %}
+
+{% if calif %}
+    <div class="calificacion-card">
+    <span class="status calif">
+        Calificación: {{ calif.calificacion }}
+    </span>
+
+    <p class="comentario">
+        {{ calif.comentario }}
+    </p>
+</div>
+{% else %}
+    <p class="status pendiente">No calificado</p>
+{% endif %}
+        </div>
+        {% endfor %}
+
+    </section>
+
+    <section class="modelos" id="modelos">
+        <h1 class="section-title">Modelos 3D</h1>
+
+        <div class="galeria-filtros">
+            <button v-for="album in albumesModelos"
+                :key="album"
+                @click="albumSeleccionado=album"
+                :class="{ activo: albumSeleccionado === album }">
+                [[ album ]]
+            </button>
+        </div>
+
+        <div class="galeria-grid">
+            <div v-for="(foto,index) in fotosFiltradas"
+                :key="index"
+                class="foto-item block"
+                @click="abrirModal(foto)">
+
+                <model-viewer
+                    :src="foto.url"
+                    camera-controls
+                    auto-rotate
+                    shadow-intensity="1"
+                    style="width:300px;height:300px;">
+                </model-viewer>
+
+                <div class="foto-overlay">
+                    <h4>[[ foto.titulo ]]</h4>
+                </div>
+            </div>
+        </div>
+
+        <div v-if="mostrarModal" class="modal" @click.self="cerrarModal">
+            <div class="modal-contenido">
+                <span class="cerrar" @click="cerrarModal">&times;</span>
+
+                <model-viewer
+                    :src="modeloSeleccionado.url"
+                    camera-controls
+                    auto-rotate
+                    style="width:100%; height:400px;">
+                </model-viewer>
+
+                <h2>[[ modeloSeleccionado.titulo ]]</h2>
+                <p>[[ modeloSeleccionado.descripcion ]]</p>
+            </div>
+        </div>
+    </section>
+
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="{{ url_for('static', filename='practicas.js') }}"></script>
+
+</body>
+</html>

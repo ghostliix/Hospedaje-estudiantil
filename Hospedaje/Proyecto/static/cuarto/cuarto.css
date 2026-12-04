@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap');
+.navbar {
+  position: sticky;
+  top: 16px;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  width: calc(100% - 32px);
+  margin: 16px auto 0;
+  padding: 10px 28px;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-2);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+}
+
+.brand-logo {
+  text-decoration: none;
+  color: var(--tinta);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--fuente);
+  line-height: 1;
+  padding: 2px 0;
+}
+
+.logo-top,
+.logo-bottom {
+  font-size: 19px;
+  font-weight: 300;
+  letter-spacing: 4px;
+}
+
+.logo-bottom {
+  font-weight: 600;
+}
+
+/* La línea del logo es el hilo de luz del vidrio */
+.logo-line {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--pino), rgba(58, 90, 82, 0));
+  margin-top: 5px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--tinta);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 16px;
+  border-radius: var(--radio-pildora);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.nav-item:hover {
+  background: var(--vidrio-3);
+  box-shadow: var(--bisel);
+}
+
+.icon-circle-plain {
+  font-size: 20px;
+  color: var(--tinta);
+}
+
+.user-icon-circle {
+  width: 28px;
+  height: 28px;
+  background: var(--vidrio-3);
+  color: var(--tinta);
+  border-radius: 50%;
+  box-shadow: var(--bisel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+:root {
+  --escena: #e4e7ea;
+  --humo: #c9cfd5;
+
+  --tinta: #17191c;
+  --tinta-suave: #5d646b;
+  --pino: #3a5a52;
+  --pino-claro: #8fb0a4;
+  --peligro: #8a3b3b;
+
+  --vidrio-1: rgba(255, 255, 255, 0.28);
+  --vidrio-2: rgba(255, 255, 255, 0.45);
+  --vidrio-3: rgba(255, 255, 255, 0.62);
+  --vidrio-oscuro: rgba(23, 25, 28, 0.82);
+
+  --bisel:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 24px rgba(255, 255, 255, 0.28);
+  --sombra-vidrio: 0 18px 40px -18px rgba(23, 25, 28, 0.35);
+  --desenfoque: blur(22px) saturate(180%);
+
+  --radio-panel: 28px;
+  --radio-pildora: 999px;
+
+  --fuente: 'Outfit', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--escena);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--pino);
+  outline-offset: 3px;
+}
+
+#panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 210px;
+  padding: 20px 16px 16px;
+  background: var(--vidrio-2);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  border-radius: var(--radio-panel);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+}
+
+#panel strong {
+  margin: 0 6px 6px;
+  font-size: 22px;
+  font-weight: 200;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  color: var(--tinta);
+}
+
+#panel hr {
+  width: 100%;
+  height: 1.5px;
+  margin: 6px 0;
+  border: none;
+  background: linear-gradient(90deg, var(--pino), rgba(58, 90, 82, 0));
+}
+
+#panel button {
+  display: block;
+  width: 100%;
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-1);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--bisel);
+  transition: background 0.25s, transform 0.2s;
+}
+
+#panel button:hover {
+  background: var(--vidrio-3);
+}
+
+#panel button:active {
+  transform: scale(0.97);
+}
+
+#btnRotar,
+#btnBorrar {
+  background: var(--vidrio-oscuro) !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.3),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 22px -10px rgba(23, 25, 28, 0.6) !important;
+}
+
+#btnRotar:hover {
+  background: var(--pino) !important;
+}
+
+#btnBorrar:hover {
+  background: var(--peligro) !important;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #panel {
+    background: rgba(246, 247, 248, 0.92);
+  }
+}
+
+@media (max-width: 640px) {
+  #panel {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    border-radius: var(--radio-pildora);
+  }
+
+  #panel strong,
+  #panel hr {
+    display: none;
+  }
+
+  #panel button {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+#btnGuardar {
+  background: var(--pino) !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+#btnGuardar:hover {
+  background: var(--vidrio-oscuro) !important;
+}

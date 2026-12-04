@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='registro/perfil.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+     <header class="navbar">
+        <a href="{{ url_for('index') }}" class="brand-logo">
+            <span class="logo-top">SET</span>
+            <span class="logo-bottom">LINE</span>
+            <div class="logo-line"></div>
+        </a>
+
+        <nav class="nav-actions">
+            <a href="{{ url_for('index') }}" class="nav-item">
+                <span>Inicio</span>
+                <i class="fa-solid fa-house icon-circle-plain"></i>
+            </a>    
+            <a href="{{ url_for('mostrar_ubicacion') }}" class="nav-item">
+                <span>Ubicacion</span>
+                <i class="fa-solid fa-location-dot icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('mostrar_modelos3d') }}" class="nav-item">
+                <span>Habitaciones</span>
+                <i class="fa-solid fa-cube icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('perfil') }}" class="nav-item">
+                <span>Perfil</span>
+                <i class="fa-solid fa-user icon-circle-plain"></i>
+            </a>
+            <a href="{{ url_for('mostrar_cuarto') }}" class="nav-item">
+    <span>Mi cuarto</span>
+    <i class="fa-solid fa-couch icon-circle-plain"></i>
+            </a>
+            <a href="/registro" class="nav-item">
+                <span>Crear/Iniciar Sesion</span>
+                <div class="user-icon-circle">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </a>
+        </nav>
+    </header>
+    <div class="profile-container">
+        <h2>Perfil</h2>
+        <i class="fas fa-user profile-icon"></i>
+        
+        <div class="profile-item">
+            <i class="fas fa-user"></i>
+            <span>Usuario:</span> {{ usuario }}
+        </div>
+        <div class="profile-item">
+            <i class="fas fa-envelope"></i>
+            <span>Correo:</span> {{ email }}
+        </div>
+        <div class="profile-item"> 
+            <i class="fas fa-star"></i> 
+            <span class="nivel">Nivel {{ nivel }}</span>
+        </div>
+        <div class="barra">
+    <div class="progreso" style="width: {{ progreso }}%"></div>
+</div>
+<p>{{ xp % 50 }}/50 XP para siguiente nivel</p>
+        
+        <h2>Logros</h2>
+
+{% if logros %}
+    <ul class="logros-lista">
+    {% for logro in logros %}
+        <li class="logro-item">
+            <i class="fas fa-trophy"></i>
+            <span>{{ logro }}</span>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+    <p>No tienes logros aún</p>
+{% endif %}
+        <a href="/index" class="btn-back">Volver a Inicio</a>
+    </div>
+     <script src="{{ url_for('static', filename='perfil.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+:root {
+  --orange: #ff6b00;
+  --orange-soft: #ff8c34;
+  --black: #0f0f0f;
+  --white: #ffffff;
+
+  --color1: 255, 107, 0;
+  --color2: 255, 140, 0;
+  --color3: 255, 60, 0;
+  --color4: 180, 50, 0;
+  --color5: 255, 180, 0;
+
+  --circle-size: 80%;
+  --blending: hard-light;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background: #000;
+  overflow-x: hidden;
+  font-size: small;
+  color: var(--white);
+}
+
+.header {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 750px;
+  width: 90%;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  justify-content: flex-start;
+
+  border-radius: 20px;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  z-index: 999;
+}
+
+.header.oculto {
+  transform: translate(-50%, -100px);
+  opacity: 0;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  color: var(--orange);
+  text-shadow: 0 0 5px var(--orange), 0 0 20px var(--orange);
+}
+
+.hero {
+  width: 100%;
+  height: 300px;
+  background: url('/static/Imagenes/recetas.jpg');
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  color: white;
+  padding: 80px 0;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.search-box {
+  max-width: 550px;
+  margin: 15px auto;
+  display: flex;
+}
+
+.search-box input {
+  width: 70%;
+  padding: 10px;
+  border-radius: 5px 0 0 5px;
+  border: 1px solid var(--orange);
+  outline: none;
+}
+
+.search-box button {
+  padding: 10px;
+  border-radius: 0 5px 5px 0;
+  background: var(--orange);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background: #c94b00;
+}
+
+.top-content {
+  background: rgba(255, 107, 0, 0.15);
+  backdrop-filter: blur(10px);
+  width: 90%;
+  margin: 0 auto 20px;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: 15px;
+}
+
+label {
+  padding: 6px 12px;
+  margin: 5px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+  color: white;
+}
+
+label:hover {
+  background: rgba(255, 107, 0, 0.3);
+}
+.recipes {
+  width: 100%;
+  text-align: center;
+}
+
+.photo-gallery {
+  width: 90%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.pic {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 10px;
+  transition: 0.4s;
+  position: relative;
+}
+
+.pic:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(255,107,0,0.4);
+}
+
+.pic img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.pic a {
+  display: block;
+  padding: 10px;
+  margin-top: 10px;
+  background: var(--orange);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.pic a:hover {
+  background: #c11212;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+#check1:checked ~ .recipes .pic {
+  opacity: 1;
+  transform: scale(1);
+  position: relative;
+}
+
+#check2:checked ~ .recipes .pic {
+  opacity: 0;
+  transform: scale(0);
+  position: absolute;
+}
+#check2:checked ~ .recipes .carnes {
+  opacity: 1;
+  transform: scale(1);
+  position: relative;
+}
+
+#check3:checked ~ .recipes .pic {
+  opacity: 0;
+}
+#check3:checked ~ .recipes .pastas {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#check4:checked ~ .recipes .pic {
+  opacity: 0;
+}
+#check4:checked ~ .recipes .postres {
+  opacity: 1;
+}
+
+#check5:checked ~ .recipes .pic {
+  opacity: 0;
+}
+#check5:checked ~ .recipes .ensaladas {
+  opacity: 1;
+}
+
+@media (max-width: 1000px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gradient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gradients-container {
+  filter: blur(40px);
+  width: 100%;
+  height: 100%;
+}
+
+.g1, .g2, .g3, .g4, .g5 {
+  position: absolute;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  mix-blend-mode: hard-light;
+  opacity: 0.9;
+}
+
+/* animaciones */
+@keyframes moveInCircle {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes moveVertical {
+  0% { transform: translateY(-50%); }
+  50% { transform: translateY(50%); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes moveHorizontal {
+  0% { transform: translateX(-50%); }
+  50% { transform: translateX(50%); }
+  100% { transform: translateX(-50%); }
+}
+
+.g1 {
+  background: radial-gradient(circle, rgba(255,107,0,0.8), transparent 60%);
+  top: 50%;
+  left: 50%;
+  animation: moveVertical 25s ease infinite;
+}
+
+.g2 {
+  background: radial-gradient(circle, rgba(255,140,0,0.7), transparent 60%);
+  top: 40%;
+  left: 60%;
+  animation: moveInCircle 30s linear infinite;
+}
+
+.g3 {
+  background: radial-gradient(circle, rgba(255,60,0,0.7), transparent 60%);
+  top: 60%;
+  left: 30%;
+  animation: moveHorizontal 35s ease infinite;
+}
+
+.g4 {
+  background: radial-gradient(circle, rgba(180,50,0,0.6), transparent 60%);
+  top: 30%;
+  left: 50%;
+  animation: moveInCircle 40s reverse infinite;
+}
+
+.g5 {
+  background: radial-gradient(circle, rgba(255,180,0,0.7), transparent 60%);
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  animation: moveInCircle 50s linear infinite;
+}
+
+.interactive {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle, rgba(255,107,0,0.4), transparent 60%);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
