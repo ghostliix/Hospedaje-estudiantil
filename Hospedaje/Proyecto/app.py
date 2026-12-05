@@ -83,10 +83,12 @@ def index():
     verificar_logros(session['usuario'], "navegar_departamentos")
 
     propiedades = list(db['propiedades'].find(filtro).sort('_id', -1))
+    guardados = user.get('guardados', [])
     return render_template('index.html',
                            usuario=session['usuario'],
                            propiedades=propiedades,
-                           minimo=minimo, maximo=maximo)
+                           minimo=minimo, maximo=maximo,
+                           guardados=guardados)
 @app.route('/registro', methods=['GET', 'POST'])
 def registro():
     if request.method == 'POST':
@@ -319,7 +321,40 @@ def guardar_cuarto():
         {'$set': {'cuarto': limpios}}
     )
     return {'ok': True}
+@app.route('/guardar_propiedad/<id>', methods=['POST'])
+def guardar_propiedad(id):
+    if 'usuario' not in session:
+        return {'ok': False}, 401
+    try:
+        oid = ObjectId(id)
+    except Exception:
+        return {'ok': False}, 400
+    if not db['propiedades'].find_one({'_id': oid}):
+        return {'ok': False}, 404
 
+    user = collection.find_one({'usuario': session['usuario']})
+    if id in user.get('guardados', []):
+        collection.update_one({'usuario': session['usuario']},
+                              {'$pull': {'guardados': id}})
+        return {'ok': True, 'guardado': False}
+
+    collection.update_one({'usuario': session['usuario']},
+                          {'$addToSet': {'guardados': id}})
+    return {'ok': True, 'guardado': True}
+
+@app.route('/guardados')
+def mostrar_guardados():
+    if 'usuario' not in session:
+        return redirect(url_for('login'))
+    user = collection.find_one({'usuario': session['usuario']})
+    ids = []
+    for i in user.get('guardados', []):
+        try:
+            ids.append(ObjectId(i))
+        except Exception:
+            pass
+    propiedades = list(db['propiedades'].find({'_id': {'$in': ids}}))
+    return render_template('guardados/guardados.html', propiedades=propiedades)
 @app.route('/cargar_cuarto')
 def cargar_cuarto():
     if 'usuario' not in session:

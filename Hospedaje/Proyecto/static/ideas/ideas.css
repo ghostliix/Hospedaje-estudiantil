@@ -332,3 +332,46 @@ input[type="radio"] {
   mix-blend-mode: screen;
   opacity: 0.6;
 }
+.btn-guardar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radio-pildora);
+  background: var(--vidrio-oscuro);
+  color: #fff;
+  font-family: var(--fuente);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.btn-guardar:hover,
+.btn-guardar.activo { background: var(--pino); }
+
+.guardados-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.guardado-card {
+  overflow: hidden;
+  border-radius: var(--radio-card);
+  background: var(--vidrio-2);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+}
+
+.guardado-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.guardado-info { padding: 16px 20px 20px; }
+.guardado-info h3 { margin: 0 0 4px; font-size: 20px; font-weight: 400; }
+.guardado-info p { margin: 6px 0; }

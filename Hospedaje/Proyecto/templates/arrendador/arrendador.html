@@ -60,5 +60,53 @@
         <p>Aún no has publicado ninguna propiedad.</p>
     {% endfor %}
 </section>
+<section class="notificaciones">
+    <h2>
+        <i class="fa-solid fa-bell"></i>
+        Notificaciones
+    </h2>
+
+    {% if solicitudes %}
+        {% for s in solicitudes %}
+            <div class="notificacion-card">
+
+                <div class="notificacion-icono">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+
+                <div class="notificacion-info">
+                    <h3>Nueva solicitud de hospedaje</h3>
+
+                    <p>
+                        <strong>{{ s.solicitante }}</strong>
+                        está interesado en tu propiedad:
+                        <strong>{{ s.titulo_propiedad }}</strong>
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-envelope"></i>
+                        {{ s.email }}
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-phone"></i>
+                        {{ s.telefono or 'No proporcionó teléfono' }}
+                    </p>
+
+                    <small>{{ s.fecha }}</small>
+
+                    <span class="estado-solicitud">
+                        {{ s.estado|capitalize }}
+                    </span>
+                </div>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="sin-notificaciones">
+            Aún no tienes solicitudes de hospedaje.
+        </p>
+    {% endif %}
+</section>
 </body>
 </html>

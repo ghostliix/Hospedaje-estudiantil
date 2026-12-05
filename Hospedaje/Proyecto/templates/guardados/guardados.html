@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis guardados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- navbar -->
+
+    <main class="main-container">
+        <section class="recommended-section">
+            <h2 class="section-heading">Mis guardados</h2>
+
+            <div class="guardados-grid">
+                {% for p in propiedades %}
+                <article class="guardado-card">
+                    {% if p.imagen %}
+                        <img src="{{ url_for('static', filename='Imagenes/' ~ p.imagen) }}" alt="{{ p.titulo }}">
+                    {% endif %}
+                    <div class="guardado-info">
+                        <h3>{{ p.titulo }}</h3>
+                        <p>{{ p.tipo }} · {{ p.zona }}</p>
+                        <p class="modal-precio">${{ "{:,.0f}".format(p.precio) }} / mes</p>
+                        <p>{{ p.descripcion }}</p>
+                        <p class="modal-autor">Publicado por {{ p.arrendador }}</p>
+                    </div>
+                </article>
+                {% else %}
+                <p>Aún no has guardado ninguna propiedad.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

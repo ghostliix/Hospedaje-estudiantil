@@ -1,15 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SET LINE</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+
+<body data-usuario="{{ usuario }}">
 
     <header class="navbar">
         <a href="{{ url_for('index') }}" class="brand-logo">
@@ -22,23 +25,33 @@
             <a href="{{ url_for('index') }}" class="nav-item">
                 <span>Inicio</span>
                 <i class="fa-solid fa-house icon-circle-plain"></i>
-            </a>    
+            </a>
+
             <a href="{{ url_for('mostrar_ubicacion') }}" class="nav-item">
                 <span>Ubicacion</span>
                 <i class="fa-solid fa-location-dot icon-circle-plain"></i>
             </a>
+
             <a href="{{ url_for('mostrar_modelos3d') }}" class="nav-item">
                 <span>Habitaciones</span>
                 <i class="fa-solid fa-cube icon-circle-plain"></i>
             </a>
+
+            <a href="{{ url_for('mostrar_guardados') }}" class="nav-item">
+                <span>Guardados</span>
+                <i class="fa-solid fa-heart icon-circle-plain"></i>
+            </a>
+
             <a href="{{ url_for('perfil') }}" class="nav-item">
                 <span>Perfil</span>
                 <i class="fa-solid fa-user icon-circle-plain"></i>
             </a>
+
             <a href="{{ url_for('mostrar_cuarto') }}" class="nav-item">
-    <span>Mi cuarto</span>
-    <i class="fa-solid fa-couch icon-circle-plain"></i>
+                <span>Mi cuarto</span>
+                <i class="fa-solid fa-couch icon-circle-plain"></i>
             </a>
+
             <a href="/registro" class="nav-item">
                 <span>Crear/Iniciar Sesion</span>
                 <div class="user-icon-circle">
@@ -49,94 +62,143 @@
     </header>
 
     <main class="main-container">
-       <section class="search-section">
-    <div class="search-bar-wrapper">
-        <div class="search-input-box">
-            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            <input type="text" id="buscadorInput" placeholder="Buscar">
-        </div>
-        <button class="budget-btn" id="btnPresupuesto" type="button">
-            <span>Presupuesto</span>
-            <div class="dollar-circle">
-                <i class="fa-solid fa-dollar-sign"></i>
+
+        <section class="search-section">
+            <div class="search-bar-wrapper">
+
+                <div class="search-input-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="buscadorInput" placeholder="Buscar">
+                </div>
+
+                <button class="budget-btn" id="btnPresupuesto" type="button">
+                    <span>Presupuesto</span>
+                    <div class="dollar-circle">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                </button>
+
             </div>
-        </button>
-    </div>
 
-    <form class="budget-panel" id="budgetPanel" method="GET"
-          action="{{ url_for('index') }}"
-          {% if minimo is none and maximo is none %}hidden{% endif %}>
-        <input type="number" name="min" min="0" placeholder="Mínimo"
-               value="{{ minimo|int if minimo is not none else '' }}">
-        <input type="number" name="max" min="0" placeholder="Máximo"
-               value="{{ maximo|int if maximo is not none else '' }}">
-        <button type="submit">Aplicar</button>
-        <a href="{{ url_for('index') }}">Limpiar</a>
-    </form>
-</section>
-    <section class="recommended-section">
-    <h2 class="section-heading">¡Encuentra tu hogar!</h2>
+            <form class="budget-panel" id="budgetPanel" method="GET"
+                  action="{{ url_for('index') }}"
+                  {% if minimo is none and maximo is none %}hidden{% endif %}>
 
-    <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
-    {% for p in propiedades %}
-    <div class="swiper-slide depa-card"
-         data-titulo="{{ p.titulo }}"
-         data-tipo="{{ p.tipo }}"
-         data-zona="{{ p.zona }}"
-         data-precio="{{ '{:,.0f}'.format(p.precio) }}"
-         data-descripcion="{{ p.descripcion }}"
-         data-arrendador="{{ p.arrendador }}"
-         data-fecha="{{ p.fecha }}"
-         data-imagen="{% if p.imagen %}{{ url_for('static', filename='Imagenes/' ~ p.imagen) }}{% endif %}">
-        {% if p.imagen %}
-            <img src="{{ url_for('static', filename='Imagenes/' ~ p.imagen) }}" alt="{{ p.titulo }}">
-        {% endif %}
-        <div class="depa-caption">
-            {{ p.titulo }} - ${{ "{:,.0f}".format(p.precio) }} / mes<br>
-            <small>Publicado por {{ p.arrendador }}</small>
-        </div>
-    </div>
-   {% else %}
-<div class="swiper-slide depa-card">
-    <div class="depa-caption">
-        {% if minimo is not none or maximo is not none %}
-            No hay propiedades en ese rango de precio
-        {% else %}
-            Aún no hay propiedades publicadas
-        {% endif %}
-    </div>
-</div>
-{% endfor %}
-</div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-pagination"></div>
-    </div>
-</section>
+                <input type="number" name="min" min="0" placeholder="Mínimo"
+                       value="{{ minimo|int if minimo is not none else '' }}">
+
+                <input type="number" name="max" min="0" placeholder="Máximo"
+                       value="{{ maximo|int if maximo is not none else '' }}">
+
+                <button type="submit">Aplicar</button>
+                <a href="{{ url_for('index') }}">Limpiar</a>
+            </form>
+        </section>
+
+        <section class="recommended-section">
+            <h2 class="section-heading">¡Encuentra tu hogar!</h2>
+
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+
+                    {% for p in propiedades %}
+                    <div class="swiper-slide depa-card"
+                         data-id="{{ p._id|string }}"
+                         data-guardado="{{ '1' if (p._id|string) in guardados else '0' }}"
+                         data-titulo="{{ p.titulo }}"
+                         data-tipo="{{ p.tipo }}"
+                         data-zona="{{ p.zona }}"
+                         data-precio="{{ '{:,.0f}'.format(p.precio) }}"
+                         data-descripcion="{{ p.descripcion }}"
+                         data-arrendador="{{ p.arrendador }}"
+                         data-fecha="{{ p.fecha }}"
+                         data-imagen="{% if p.imagen %}{{ url_for('static', filename='Imagenes/' ~ p.imagen) }}{% endif %}">
+
+                        {% if p.imagen %}
+                            <img src="{{ url_for('static', filename='Imagenes/' ~ p.imagen) }}"
+                                 alt="{{ p.titulo }}">
+                        {% endif %}
+
+                        <div class="depa-caption">
+                            {{ p.titulo }} - ${{ "{:,.0f}".format(p.precio) }} / mes<br>
+                            <small>Publicado por {{ p.arrendador }}</small>
+                        </div>
+                    </div>
+
+                    {% else %}
+                    <div class="swiper-slide depa-card">
+                        <div class="depa-caption">
+                            {% if minimo is not none or maximo is not none %}
+                                No hay propiedades en ese rango de precio
+                            {% else %}
+                                Aún no hay propiedades publicadas
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
         <section class="map-section">
             <p class="map-label">Mapa referencia</p>
             <div id="mapaReferencia"></div>
         </section>
 
     </main>
+
+    <!-- Modal de detalles de la propiedad -->
     <div class="modal-depa" id="modalDepa" hidden>
-    <div class="modal-depa-card" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
-        <button class="modal-cerrar" id="modalCerrar" type="button" aria-label="Cerrar">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <img id="modalImagen" alt="">
-        <div class="modal-info">
-            <h3 id="modalTitulo"></h3>
-            <p class="modal-precio" id="modalPrecio"></p>
-            <p id="modalTipoZona"></p>
-            <p id="modalDescripcion"></p>
-            <p class="modal-autor" id="modalAutor"></p>
+
+        <div class="modal-depa-card" role="dialog" aria-modal="true"
+             aria-labelledby="modalTitulo">
+
+            <button class="modal-cerrar" id="modalCerrar" type="button"
+                    aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <img id="modalImagen" alt="">
+
+            <div class="modal-info">
+
+                <h3 id="modalTitulo"></h3>
+
+                <p class="modal-precio" id="modalPrecio"></p>
+
+                <p id="modalTipoZona"></p>
+
+                <p id="modalDescripcion"></p>
+
+                <!-- Botón para guardar propiedad -->
+                <button type="button" class="btn-guardar" id="modalGuardar">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Guardar</span>
+                </button>
+
+                <!-- Botón para solicitar hospedaje -->
+                <button type="button" class="btn-solicitar" id="btnSolicitar">
+                    <i class="fa-solid fa-house-user"></i>
+                    Solicitar hospedaje
+                </button>
+
+                <!-- Mensaje de respuesta de la solicitud -->
+                <p id="mensajeSolicitud"></p>
+
+                <p class="modal-autor" id="modalAutor"></p>
+
+            </div>
         </div>
     </div>
-</div>
+
     <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="{{ url_for('static', filename='index.js') }}"></script>
+
 </body>
 </html>
